@@ -1,0 +1,26 @@
+services:
+  localstack:
+    container_name: peakcut-localstack
+    image: localstack/localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - LOCALSTACK_AUTH_TOKEN=${LOCALSTACK_AUTH_TOKEN}
+      - PERSISTENCE=1
+      - SERVICES=s3,ec2,iam,sts
+      - DEBUG=0
+    volumes:
+      - "peakcut-localstack-data:/var/lib/localstack"
+      - "/var/run/docker.sock:/var/run/docker.sock"
+
+  redis:
+    container_name: peakcut-redis
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - "peakcut-redis-data:/data"
+
+volumes:
+  peakcut-localstack-data:
+  peakcut-redis-data:

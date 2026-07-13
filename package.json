@@ -1,0 +1,10 @@
+{
+  "name": "peakcut",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace=apps/web"
+  }
+}
